@@ -1,0 +1,21 @@
+services:
+  db-odoo-17-cliente1:
+    image: postgres:16.4
+    ports:
+      - "5435:5432"
+    environment:
+      - POSTGRES_PASSWORD=odoo
+      - POSTGRES_USER=odoo
+      - POSTGRES_DB=postgres
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - C:\Users\Bimtell\Desktop\Odoo-DB\DB\data:/var/lib/postgresql/data
+      - C:\Users\Bimtell\Desktop\Odoo-DB\DB\backup:/var/lib/postgresql/backup
+
+    restart: always
+    networks:
+      -  odoo-network-v17
+
+networks:
+   odoo-network-v17:
+    external: true

@@ -1,0 +1,30 @@
+services:
+  odoo-17-cliente1:
+    image: odoo:17.0-20241029
+    #    user: root
+    ports:
+      - "8075:8069"
+      - "20008:8090" # live chat
+    tty: true
+    command: --
+   
+    environment:
+      - HOST=db-odoo-17-cliente1
+      - USER=odoo
+      - PASSWORD=odoo
+    volumes:
+      - ./etc:/etc/odoo
+      - C:\Users\Bimtell\Desktop\Proyectos\odoo\V17\cliente1:/mnt/extra-addons
+
+      # Carpeta del firestore, volumen compartido
+      - ./data:/var/lib/odoo
+
+    networks:
+      - odoo-network-v17
+    # depends_on:
+    #   - db-odoo
+    restart: always
+
+networks:
+  odoo-network-v17:
+    external: true
